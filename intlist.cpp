@@ -129,8 +129,10 @@ int IntList::count() const {
 //Assignment operator should copy the list from the source
 //to this list, deleting/replacing any existing nodes
 IntList& IntList::operator=(const IntList& source){
-    clear();
-    copy(source);
+    if (this != &source) {
+        clear();
+        copy(source);
+    }
     return *this;
 }
 
